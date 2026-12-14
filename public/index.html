@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Arshia Room | کلاس آنلاین</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="welcome" class="welcome">
+    <div class="brand-mark">AR</div>
+    <p class="eyebrow">فضای یادگیری آنلاین</p>
+    <h1>Arshia <span>Room</span></h1>
+    <p class="muted">کلاس آنلاین، جلسه و گفت‌وگوی زنده</p>
+    <form id="joinForm" class="join-card">
+      <label>نام نمایشی<input id="nameInput" maxlength="40" placeholder="مثلاً عرشیا" required></label>
+      <label>شناسه اتاق<input id="roomInput" maxlength="64" placeholder="مثلاً class-101" required></label>
+      <button class="primary" type="submit">ورود به کلاس</button>
+      <small>برای دعوت دیگران، شناسه اتاق را با آن‌ها به اشتراک بگذارید.</small>
+    </form>
+    <footer>ساخته‌شده توسط <strong>عرشیا چرخگرد</strong></footer>
+  </main>
+
+  <section id="classroom" class="classroom hidden">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark small">AR</div><div><b>Arshia Room</b><small id="roomLabel">اتاق</small></div></div>
+      <div class="top-actions"><span class="live-dot"></span><span>کلاس آنلاین</span><button id="copyInvite" class="subtle">کپی لینک دعوت</button></div>
+    </header>
+    <div class="workspace">
+      <section class="stage">
+        <div class="stage-head"><div><h2 id="classTitle">کلاس آنلاین</h2><p class="muted">ارتباط زنده با شرکت‌کنندگان</p></div><span id="connectionStatus" class="status">در حال اتصال…</span></div>
+        <div id="videoGrid" class="video-grid">
+          <div class="empty-state" id="emptyState"><div class="empty-icon">▣</div><b>هنوز کسی متصل نشده است</b><p>برای شروع، دوربین و میکروفون خود را فعال کنید.</p></div>
+        </div>
+        <div class="controls">
+          <button id="micBtn" class="control">🎙️ <span>میکروفون</span></button>
+          <button id="cameraBtn" class="control">📷 <span>دوربین</span></button>
+          <button id="screenBtn" class="control">▣ <span>اشتراک صفحه</span></button>
+          <button id="leaveBtn" class="control danger">☎ <span>خروج از کلاس</span></button>
+        </div>
+      </section>
+      <aside class="sidebar">
+        <div class="tabs"><button class="tab active" data-tab="chatPanel">گفت‌وگو</button><button class="tab" data-tab="peoplePanel">حاضران <span id="count">1</span></button></div>
+        <div id="chatPanel" class="panel">
+          <div id="messages" class="messages"><p class="system-message">به کلاس خوش آمدید. پیام‌های شما در این اتاق نمایش داده می‌شوند.</p></div>
+          <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="1000" placeholder="پیام بنویسید…" autocomplete="off"><button aria-label="ارسال">➤</button></form>
+        </div>
+        <div id="peoplePanel" class="panel hidden"><div id="peopleList" class="people-list"></div></div>
+      </aside>
+    </div>
+    <footer class="class-footer">Arshia Room · سازنده: عرشیا چرخگرد</footer>
+  </section>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
